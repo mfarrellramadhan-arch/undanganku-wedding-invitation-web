@@ -30,10 +30,36 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+
+.invitation-page { min-height: 100vh; overflow: hidden; background: #f9f1e8; }
+.cover { position: relative; display: grid; min-height: 100svh; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 35%, #fffaf5 0, #f8eee3 52%, #ead8c7 100%); color: #4a302c; }
+.cover::before { position: absolute; inset: 18px; border: 1px solid rgba(140, 88, 66, .32); border-radius: 220px 220px 0 0; content: ""; }
+.cover-content { z-index: 1; width: min(100% - 48px, 480px); padding: 48px 20px; text-align: center; }
+.eyebrow { margin: 0; color: #9a5f4b; font-family: Arial, Helvetica, sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; }
+.cover-names { display: flex; flex-direction: column; align-items: center; margin: 28px 0 18px; color: #69483f; font-size: clamp(3.35rem, 16vw, 5.4rem); line-height: .8; letter-spacing: -.08em; }
+.cover-names i { margin: 14px 0; color: #b17c65; font-size: 1.8rem; font-style: italic; letter-spacing: 0; }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 12px; color: #b17c65; font-size: 1rem; }
+.ornament span { display: block; width: 44px; height: 1px; background: #c99e89; }
+.cover-date { margin: 14px 0 30px; color: #78574e; font-size: .98rem; letter-spacing: .08em; }
+.guest-card { display: flex; flex-direction: column; gap: 6px; margin: 0 auto 30px; padding: 15px 20px; border-top: 1px solid #d5b19e; border-bottom: 1px solid #d5b19e; }
+.guest-card span { color: #9a5f4b; font-family: Arial, Helvetica, sans-serif; font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; }
+.guest-card strong { overflow-wrap: anywhere; color: #4a302c; font-size: 1.35rem; font-weight: 400; }
+.open-button, .music-button { border: 0; border-radius: 999px; background: #8f5543; color: #fffaf5; cursor: pointer; font-family: Arial, Helvetica, sans-serif; font-size: .82rem; font-weight: 700; letter-spacing: .05em; transition: background .2s, transform .2s; }
+.open-button { padding: 15px 24px; box-shadow: 0 12px 25px rgba(104, 57, 43, .2); }
+.open-button span { margin-right: 8px; font-size: 1rem; }
+.open-button:hover, .music-button:hover { background: #704033; transform: translateY(-2px); }
+.cover-hint { margin: 18px 0 0; color: #8f746b; font-family: Arial, Helvetica, sans-serif; font-size: .65rem; }
+.cover-glow { position: absolute; width: 220px; height: 220px; border-radius: 50%; background: #edcdbb; filter: blur(1px); opacity: .35; }
+.cover-glow-one { top: -90px; right: -70px; }.cover-glow-two { bottom: -100px; left: -90px; }
+.leaf { position: absolute; color: #b8826b; font-size: 12rem; font-weight: 100; line-height: 1; opacity: .28; }.leaf-left { bottom: -76px; left: -33px; transform: rotate(45deg); }.leaf-right { top: -76px; right: -33px; transform: rotate(225deg); }
+.invitation-content { min-height: 100svh; display: grid; place-items: center; padding: 56px 24px; background: linear-gradient(160deg, #fffaf5, #f2dfd2); text-align: center; }
+.content-inner { width: min(100%, 620px); padding: 44px 24px; border: 1px solid #dfc5b6; background: rgba(255,255,255,.35); box-shadow: 0 20px 60px rgba(104,57,43,.08); }
+.content-inner h1 { margin: 22px 0 16px; color: #69483f; font-size: clamp(2.1rem, 8vw, 3.8rem); font-weight: 400; line-height: 1.05; }.intro { margin: 0 auto; max-width: 430px; color: #765d54; font-size: 1.05rem; line-height: 1.8; }.content-divider { margin: 28px 0; color: #b17c65; }.invitation-label { margin: 0; color: #9a5f4b; font-size: 1.8rem; }.event-date { margin: 8px 0 24px; font-family: Arial, Helvetica, sans-serif; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }.event-place { color: #765d54; line-height: 1.7; }.music-button { margin-top: 24px; padding: 13px 20px; }.music-button span { margin-right: 8px; font-size: 1rem; }.floating-music { position: fixed; right: 20px; bottom: 20px; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid #b17c65; border-radius: 50%; background: #fffaf5; color: #8f5543; cursor: pointer; font-size: 1.3rem; box-shadow: 0 5px 18px rgba(74,48,44,.15); }
+@media (min-width: 640px) { .cover-content { padding: 72px 40px; }.cover::before { inset: 30px; }.cover-names { font-size: 5.5rem; } }

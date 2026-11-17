@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Digital Wedding Invitation",
-  description: "A personal digital wedding invitation.",
+  title: "Raka & Kirana | Undangan Pernikahan",
+  description: "Undangan pernikahan Raka dan Kirana.",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="id">
       <body>{children}</body>
     </html>
   );
