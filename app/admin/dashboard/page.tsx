@@ -70,12 +70,12 @@ export default async function AdminDashboardPage() {
         </section>
 
         <section className="admin-panel" id="guests">
-          <div className="admin-panel-head"><div><p>MANajemen TAMU</p><h2>Daftar Tamu Undangan</h2></div></div>
+          <div className="admin-panel-head"><div><p>MANAJEMEN TAMU</p><h2>Daftar Tamu Undangan</h2></div></div>
 
           <form action={createGuest} className="guest-create-form">
             <label>Nama Tamu<input name="displayName" placeholder="Contoh: Bapak Ahmad" required maxLength={100} /></label>
             <label>Kategori / Grup<input name="groupName" placeholder="Teman Kantor" maxLength={60} /></label>
-            <label>Nomor WhatsApp <small>opsional</small><input name="phone" type="tel" placeholder="62812..." /></label>
+            <label>Nomor WhatsApp (opsional)<input name="phone" type="tel" placeholder="62812..." /></label>
             <button type="submit">+ Tambah Tamu</button>
           </form>
 
