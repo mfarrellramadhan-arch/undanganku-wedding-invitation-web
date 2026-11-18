@@ -29,8 +29,14 @@ const arabic = Noto_Naskh_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Raka & Nadya | Undangan Pernikahan",
-  description: "Undangan pernikahan Raka dan Nadya.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3000"),
+  title: {
+    default: "Undangan Pernikahan Raka & Nadya",
+    template: "%s",
+  },
+  description: "Dengan penuh sukacita, Raka & Nadya mengundang Anda hadir dan memberikan doa restu pada 12 Desember 2026.",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+  icons: { icon: "/icon.svg", apple: "/apple-icon.svg" },
 };
 
 export default function RootLayout({

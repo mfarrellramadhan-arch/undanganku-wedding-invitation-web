@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" rx="36" fill="#FAF8F5" stroke="#B89758" stroke-width="5"/>
+  <circle cx="90" cy="90" r="68" fill="#FFFFFF" stroke="#2D3E34" stroke-width="5"/>
+  <text x="90" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="46" fill="#2D3E34">R &amp; N</text>
+</svg>
