@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 const eventDate = "Sabtu, 12 Desember 2026";
 const mapsUrl = "https://maps.google.com/?q=Plataran+Dharmawangsa+Jakarta";
+const navItems = [["sampul", "Sampul"], ["pasangan", "Pasangan"], ["acara", "Acara"], ["galeri", "Galeri"], ["kado", "Kado"], ["rsvp", "RSVP"]] as const;
 
 type InvitationShellProps = { guestName: string };
 
@@ -301,8 +302,83 @@ export default function InvitationShell({ guestName }: InvitationShellProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [active, setActive] = useState("sampul");
+  const [pill, setPill] = useState({ left: 7, width: 44 });
   const audioRef = useRef<HTMLAudioElement>(null);
-  const navItems = [["sampul", "Sampul"], ["pasangan", "Pasangan"], ["acara", "Acara"], ["galeri", "Galeri"], ["kado", "Kado"], ["rsvp", "RSVP"]];
+  const navRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const clickLockRef = useRef(false);
+  const lockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const sectionIds = navItems.map(([id]) => id);
+    const visible = new Map<string, number>();
+
+    const updateFromScroll = () => {
+      if (clickLockRef.current) return;
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) {
+        setActive("rsvp");
+        return;
+      }
+
+      const viewportCenter = window.innerHeight * 0.5;
+      let closestId = "sampul";
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        const distance = Math.abs(Math.max(rect.top, 0) - viewportCenter);
+        if (rect.bottom > viewportCenter && distance < closestDistance) {
+          closestDistance = distance;
+          closestId = id;
+        }
+      });
+      setActive(closestId);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.set(entry.target.id, entry.intersectionRatio);
+        else visible.delete(entry.target.id);
+      });
+
+      if (clickLockRef.current) return;
+
+      const best = [...visible.entries()].sort((a, b) => b[1] - a[1])[0];
+      if (best) setActive(best[0]);
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) {
+        setActive("rsvp");
+      }
+    }, { rootMargin: "-40% 0px -40% 0px", threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+    updateFromScroll();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateFromScroll);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const link = navRefs.current[active];
+    if (!link) return;
+
+    setPill({ left: link.offsetLeft, width: link.offsetWidth });
+    link.scrollIntoView({ inline: "center", behavior: "smooth", block: "nearest" });
+  }, [active, isOpen]);
+
+  useEffect(() => () => {
+    if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+  }, []);
 
   async function toggleMusic() {
     const audio = audioRef.current;
@@ -314,8 +390,10 @@ export default function InvitationShell({ guestName }: InvitationShellProps) {
   return <main className="invitation-page">
     <audio ref={audioRef} loop preload="none" src="/audio/wedding-ambience.wav" aria-label="Musik latar undangan" />
     {!isOpen && <section id="sampul" className="cover" aria-labelledby="cover-title"><div className="cover-content"><p className="eyebrow"><span /> The wedding of <span /></p><div className="monogram" aria-label="Monogram R dan N"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" /><circle cx="60" cy="60" r="49" className="monogram-inner" /><text x="45" y="69">R</text><text x="60" y="65" className="monogram-amp">&amp;</text><text x="75" y="69">N</text></svg></div><div className="cover-names"><span>Raka</span><i>&amp;</i><span>Nadya</span></div><div className="ornament"><span />✦<span /></div><p className="cover-date">{eventDate}</p><div className="guest-card"><span>Kepada Yth. Bapak/Ibu/Saudara/i</span><strong>{guestName}</strong></div><h1 id="cover-title" className="sr-only">Undangan pernikahan Raka dan Nadya untuk {guestName}</h1><button className="open-button" type="button" onClick={openInvitation}>✉ &nbsp; Buka Undangan <b>→</b></button><p className="cover-hint">Mohon maaf apabila ada kesalahan penulisan nama</p></div><div className="leaf leaf-left" aria-hidden="true">⌁</div><div className="leaf leaf-right" aria-hidden="true">⌁</div></section>}
-    {isOpen && <div id="sampul" className="invitation-content">
-      <section id="pasangan" className="content-section profile-section"><p className="eyebrow">Pernikahan Raka &amp; Nadya</p><Bismillah /><p className="quran-quote">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tenteram kepadanya.”</p><p className="citation">QS. Ar-Rum: 21</p><div className="content-divider">✦</div><div className="profiles"><ProfileCard kind="Mempelai pria" name="Raka Pratama Daniswara" parents="Putra pertama dari Bpk. Ir. Daniswara Hendra & Ibu Dr. Ratna Lestari" handle="@rakapratama" initials="R" /><ProfileCard kind="Mempelai wanita" name="Nadya Kirana Larasati" parents="Putri kedua dari Bpk. Prof. Bambang Wijaya & Ibu Endah Sulistiyowati" handle="@nadyakirana" initials="N" /></div></section>
+    {isOpen && <div className="invitation-content">
+      <section id="sampul" className="sampul-section" aria-label="Sampul undangan" />
+      <section id="pasangan" className="content-section profile-section">
+        <p className="eyebrow">Pernikahan Raka &amp; Nadya</p><Bismillah /><p className="quran-quote">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tenteram kepadanya.”</p><p className="citation">QS. Ar-Rum: 21</p><div className="content-divider">✦</div><div className="profiles"><ProfileCard kind="Mempelai pria" name="Raka Pratama Daniswara" parents="Putra pertama dari Bpk. Ir. Daniswara Hendra & Ibu Dr. Ratna Lestari" handle="@rakapratama" initials="R" /><ProfileCard kind="Mempelai wanita" name="Nadya Kirana Larasati" parents="Putri kedua dari Bpk. Prof. Bambang Wijaya & Ibu Endah Sulistiyowati" handle="@nadyakirana" initials="N" /></div></section>
       <section id="acara" className="content-section acara-section"><div className="section-heading"><span className="section-kicker">Rangkaian Hari Bahagia</span><h2>Waktu &amp; Tempat</h2><p>Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu.</p></div><Countdown /><div className="events">{events.map((event) => <EventCard event={event} key={event.title} />)}</div><div className="map-card"><div><span className="section-label">Lokasi acara</span><strong>Plataran Dharmawangsa</strong><span>Jakarta Selatan</span></div><a href={mapsUrl} target="_blank" rel="noreferrer">Buka Maps ↗</a></div></section>
       <section id="story" className="content-section story-section"><div className="section-heading"><span className="section-kicker">Perjalanan Dua Hati</span><h2>Kisah Kami</h2><p>Setiap babak dirajut dengan cinta, tawa, dan doa yang menuntun kami menuju satu tujuan.</p></div><div className="timeline">{story.map(([date, title, description], index) => <article className={`story-item ${index === 2 ? "story-highlight" : ""}`} key={date}><div className="timeline-dot">{index === 2 ? "♥" : ""}</div><div className="story-card"><span>{date}</span><h3>{title}</h3><p>{description}</p></div></article>)}</div></section>
       <section id="galeri" className="content-section gallery-section"><span className="section-kicker">Dokumentasi Momen</span><h2>Galeri Potret Bahagia</h2><p>Setiap jengkal tawa dan tatapan hangat di antara kami, diabadikan dalam balutan keheningan alam.</p><Gallery /></section>
@@ -323,6 +401,34 @@ export default function InvitationShell({ guestName }: InvitationShellProps) {
       <section id="rsvp" className="content-section rsvp-section"><RSVPGuestbook guestName={guestName} /></section>
       <footer className="closing">Terima kasih atas doa dan kehadiran Anda.<br /><strong>Raka &amp; Nadya</strong></footer>
     </div>}
-    {isOpen && <><button className="floating-music" type="button" onClick={toggleMusic} aria-label={isPlaying ? "Matikan backsound" : "Putar backsound"} aria-pressed={isPlaying}>{isPlaying ? "♫" : "♪"}</button><nav className="bottom-dock" aria-label="Navigasi undangan">{navItems.map(([id, label]) => <a href={`#${id}`} key={id} className={active === id ? "active" : ""} onClick={(event) => { event.preventDefault(); setActive(id); document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); window.history.replaceState(null, "", `#${id}`); }}>{label}</a>)}</nav></>}
+    {isOpen && <>
+      <button className="floating-music" type="button" onClick={toggleMusic} aria-label={isPlaying ? "Matikan backsound" : "Putar backsound"} aria-pressed={isPlaying}>{isPlaying ? "♫" : "♪"}</button>
+      <nav className="bottom-dock" aria-label="Navigasi undangan">
+        <span className="dock-pill" aria-hidden="true" style={{ left: pill.left, width: pill.width }} />
+        {navItems.map(([id, label]) => <a
+          ref={(link) => { navRefs.current[id] = link; }}
+          href={`#${id}`}
+          key={id}
+          className={active === id ? "active" : ""}
+          onClick={(event) => {
+            event.preventDefault();
+            if (id === "sampul") {
+              setIsOpen(false);
+              setActive("sampul");
+              window.history.replaceState(null, "", "#sampul");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
+            }
+
+            clickLockRef.current = true;
+            if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+            setActive(id);
+            document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            window.history.replaceState(null, "", `#${id}`);
+            lockTimerRef.current = setTimeout(() => { clickLockRef.current = false; }, 900);
+          }}
+        >{label}</a>)}
+      </nav>
+    </>}
   </main>;
 }
