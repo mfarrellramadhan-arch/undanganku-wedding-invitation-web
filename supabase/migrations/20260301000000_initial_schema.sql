@@ -222,10 +222,6 @@ drop policy if exists "owners manage media" on public.media_items;
 create policy "owners manage media" on public.media_items
 for all to authenticated using (public.owns_event(event_id)) with check (public.owns_event(event_id));
 
-drop policy if exists "active guests on published events are publicly readable" on public.guests;
-create policy "active guests on published events are publicly readable" on public.guests
-for select to anon, authenticated using (is_active and exists (select 1 from public.events e where e.id = event_id and e.is_published));
-
 drop policy if exists "owners manage guests" on public.guests;
 create policy "owners manage guests" on public.guests
 for all to authenticated using (public.owns_event(event_id)) with check (public.owns_event(event_id));
