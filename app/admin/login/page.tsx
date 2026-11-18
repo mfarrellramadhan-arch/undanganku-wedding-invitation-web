@@ -22,7 +22,19 @@ export default function AdminLoginPage() {
     const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
 
     if (signInError) {
-      setError("Email atau kata sandi tidak valid.");
+      const code = signInError.code ?? "";
+      const message = signInError.message ?? "";
+
+      if (code === "email_not_confirmed" || message.toLowerCase().includes("email not confirmed")) {
+        setError("Email belum dikonfirmasi. Konfirmasi lewat tautan di email, atau aktifkan Auto Confirm di Supabase.");
+      } else if (code === "invalid_credentials" || message.toLowerCase().includes("invalid login credentials")) {
+        setError("Email atau kata sandi salah. Periksa kembali, atau reset password di Supabase.");
+      } else if (signInError.status === 404 || message.includes("Invalid path")) {
+        setError("Konfigurasi Supabase salah: NEXT_PUBLIC_SUPABASE_URL harus berupa alamat project tanpa /rest/v1.");
+      } else {
+        setError(message || "Gagal masuk. Coba lagi.");
+      }
+
       setLoading(false);
       return;
     }
