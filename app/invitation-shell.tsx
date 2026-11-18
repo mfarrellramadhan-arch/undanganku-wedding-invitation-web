@@ -113,6 +113,86 @@ function ProfileCard({ kind, name, parents, handle, initials }: { kind: string; 
   return <article className="profile-card"><div className="profile-photo"><span>{initials}</span><i aria-hidden="true">✦</i></div><p className="profile-role">{kind}</p><h3>{name}</h3><p className="parents">{parents}</p><a className="instagram-pill" href={`https://instagram.com/${handle.slice(1)}`} target="_blank" rel="noreferrer">◎ {handle}</a></article>;
 }
 
+const galleryPhotos = [
+  { src: "/gallery/glasshouse.svg", caption: "Glasshouse Sanctuary", alt: "Raka dan Nadya di ruang kaca bernuansa hijau" },
+  { src: "/gallery/forest.svg", caption: "Pine Forest Mist", alt: "Raka dan Nadya berdiri di hutan pinus" },
+  { src: "/gallery/rings.svg", caption: "The Sacred Vow Rings", alt: "Detail cincin pernikahan Raka dan Nadya" },
+  { src: "/gallery/golden-walk.svg", caption: "Golden Walk", alt: "Raka dan Nadya berjalan di jalur taman saat senja" },
+];
+
+function Gallery() {
+  const [selected, setSelected] = useState<(typeof galleryPhotos)[number] | null>(null);
+  useEffect(() => {
+    if (!selected) return;
+    const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && setSelected(null);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [selected]);
+
+  return <>
+    <div className="media-meta"><span>12 Foto</span><i /> <span>1 Teaser Film</span></div>
+    <div className="gallery-grid" aria-label="Galeri foto prewedding">
+      {galleryPhotos.map((photo, index) => <button className={`gallery-item gallery-item-${index + 1}`} type="button" key={photo.src} onClick={() => setSelected(photo)} aria-label={`Buka foto ${photo.caption}`}>
+        {/* Local editorial SVGs keep the gallery robust without third-party image dependencies. */}
+        <img src={photo.src} alt={photo.alt} loading="lazy" />
+        <span className="gallery-caption">{photo.caption}</span><b aria-hidden="true">⛶</b>
+      </button>)}
+    </div>
+    <article className="video-card">
+      <div className="video-poster"><div className="video-badge">◉ Teaser Cinema</div><button type="button" aria-label="Pratinjau Teaser Film Raka dan Nadya" onClick={() => setSelected({ src: "/gallery/cinema.svg", caption: "Raka & Nadya — Kisah Dua Hati", alt: "Pratinjau teaser film Raka dan Nadya" })}>▶</button><span className="video-duration">02:45</span></div>
+      <div className="video-copy"><strong>Raka &amp; Nadya — Kisah Dua Hati</strong><span>Plataran Heritage &amp; Hutan Pinus Cikole • Antelope Studio</span></div>
+    </article>
+    {selected && <div className="lightbox" role="dialog" aria-modal="true" aria-label={selected.caption} onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}>
+      <button className="lightbox-close" type="button" aria-label="Tutup pratinjau" onClick={() => setSelected(null)}>×</button>
+      <img src={selected.src} alt={selected.alt} />
+      <p>{selected.caption}</p>
+    </div>}
+  </>;
+}
+
+async function copyText(text: string, label: string, notify: (message: string) => void) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+      document.body.removeChild(textarea);
+    }
+    notify(`${label} berhasil disalin`);
+  } catch {
+    notify("Gagal menyalin teks");
+  }
+}
+
+function DigitalGift() {
+  const [toast, setToast] = useState("");
+  const [open, setOpen] = useState({ qris: false, address: false });
+  const toastTimer = useRef<number | null>(null);
+  const notify = (message: string) => {
+    setToast(message);
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(""), 2400);
+  };
+
+  return <>
+    <div className="gift-cards">
+      <article className="bank-card"><div className="bank-head"><span className="bank-bca">BCA</span><small>Transfer Bank</small><b>◉</b></div><div className="account"><small>Nomor Rekening</small><strong>8270914321</strong><span>BCA Cab. Sudirman</span><p>a.n Raka Pratama Daniswara</p></div><button type="button" onClick={() => copyText("8270914321", "Rekening BCA Raka", notify)}>▣ &nbsp; Salin No. Rekening</button></article>
+      <article className="bank-card"><div className="bank-head"><span className="bank-mandiri">Mandiri</span><small>Transfer Bank</small><b>◉</b></div><div className="account"><small>Nomor Rekening</small><strong>1310098765432</strong><span>Mandiri Senayan</span><p>a.n Nadya Kirana Larasati</p></div><button type="button" onClick={() => copyText("1310098765432", "Rekening Mandiri Nadya", notify)}>▣ &nbsp; Salin No. Rekening</button></article>
+    </div>
+    <div className="gift-accordions">
+      <article className="accordion-card"><button className="accordion-trigger" type="button" aria-expanded={open.qris} aria-controls="qris-panel" onClick={() => setOpen((state) => ({ ...state, qris: !state.qris }))}><span className="accordion-icon">⌗</span><span><strong>Amplop Digital via QRIS</strong><small>BCA Mobile, GoPay, OVO, ShopeePay, Dana</small></span><b className={open.qris ? "rotated" : ""}>⌄</b></button>{open.qris && <div className="accordion-panel" id="qris-panel"><div className="qris-box"><span className="qris-brand">QRIS</span><div className="qris-code" role="img" aria-label="Kode pembayaran QRIS Raka dan Nadya"><svg viewBox="0 0 100 100"><rect x="5" y="5" width="28" height="28" rx="3"/><rect x="11" y="11" width="16" height="16"/><rect x="67" y="5" width="28" height="28" rx="3"/><rect x="73" y="11" width="16" height="16"/><rect x="5" y="67" width="28" height="28" rx="3"/><rect x="11" y="73" width="16" height="16"/><g><rect x="40" y="10" width="8" height="8"/><rect x="54" y="18" width="6" height="6"/><rect x="38" y="28" width="12" height="12"/><rect x="56" y="32" width="7" height="7"/><rect x="22" y="42" width="10" height="10"/><rect x="38" y="42" width="8" height="8"/><rect x="52" y="44" width="10" height="10"/><rect x="68" y="48" width="12" height="12"/><rect x="82" y="38" width="8" height="8"/><rect x="40" y="58" width="8" height="8"/><rect x="54" y="56" width="12" height="12"/><rect x="64" y="72" width="8" height="8"/><rect x="78" y="82" width="10" height="10"/><rect x="84" y="66" width="6" height="6"/><rect x="38" y="78" width="10" height="10"/><rect x="52" y="82" width="8" height="8"/></g></svg></div><small>Scan menggunakan mobile banking atau e-wallet</small></div></div>}</article>
+      <article className="accordion-card"><button className="accordion-trigger" type="button" aria-expanded={open.address} aria-controls="address-panel" onClick={() => setOpen((state) => ({ ...state, address: !state.address }))}><span className="accordion-icon">⌖</span><span><strong>Kirim Kado Fisik</strong><small>Alamat kediaman mempelai pengantin</small></span><b className={open.address ? "rotated" : ""}>⌄</b></button>{open.address && <div className="accordion-panel" id="address-panel"><div className="address-box"><small>Alamat Penerima</small><p>Jl. Kemang Timur Raya No. 42B, RT 004 / RW 03, Bangka, Mampang Prapatan, Jakarta Selatan, DKI Jakarta 12730</p><span>Penerima: Nadya Kirana / Raka Pratama (0812-8899-2345)</span><button type="button" onClick={() => copyText("Jl. Kemang Timur Raya No. 42B, RT 004 / RW 03, Bangka, Mampang Prapatan, Jakarta Selatan, DKI Jakarta 12730", "Alamat pengiriman kado", notify)}>▣ &nbsp; Salin Alamat Lengkap</button></div></div>}</article>
+    </div>
+    {toast && <div className="copy-toast" role="status" aria-live="polite">✓ &nbsp; {toast}</div>}
+  </>;
+}
+
 export default function InvitationShell({ guestName }: InvitationShellProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -134,11 +214,11 @@ export default function InvitationShell({ guestName }: InvitationShellProps) {
       <section id="pasangan" className="content-section profile-section"><p className="eyebrow">Pernikahan Raka &amp; Nadya</p><Bismillah /><p className="quran-quote">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tenteram kepadanya.”</p><p className="citation">QS. Ar-Rum: 21</p><div className="content-divider">✦</div><div className="profiles"><ProfileCard kind="Mempelai pria" name="Raka Pratama Daniswara" parents="Putra pertama dari Bpk. Ir. Daniswara Hendra & Ibu Dr. Ratna Lestari" handle="@rakapratama" initials="R" /><ProfileCard kind="Mempelai wanita" name="Nadya Kirana Larasati" parents="Putri kedua dari Bpk. Prof. Bambang Wijaya & Ibu Endah Sulistiyowati" handle="@nadyakirana" initials="N" /></div></section>
       <section id="acara" className="content-section acara-section"><div className="section-heading"><span className="section-kicker">Rangkaian Hari Bahagia</span><h2>Waktu &amp; Tempat</h2><p>Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu.</p></div><Countdown /><div className="events">{events.map((event) => <EventCard event={event} key={event.title} />)}</div><div className="map-card"><div><span className="section-label">Lokasi acara</span><strong>Plataran Dharmawangsa</strong><span>Jakarta Selatan</span></div><a href={mapsUrl} target="_blank" rel="noreferrer">Buka Maps ↗</a></div></section>
       <section id="story" className="content-section story-section"><div className="section-heading"><span className="section-kicker">Perjalanan Dua Hati</span><h2>Kisah Kami</h2><p>Setiap babak dirajut dengan cinta, tawa, dan doa yang menuntun kami menuju satu tujuan.</p></div><div className="timeline">{story.map(([date, title, description], index) => <article className={`story-item ${index === 2 ? "story-highlight" : ""}`} key={date}><div className="timeline-dot">{index === 2 ? "♥" : ""}</div><div className="story-card"><span>{date}</span><h3>{title}</h3><p>{description}</p></div></article>)}</div></section>
-      <section id="galeri" className="content-section placeholder-section"><span className="section-kicker">Segera hadir</span><h2>Galeri</h2><p>Momen-momen hangat kami akan segera kami bagikan di sini.</p></section>
-      <section id="kado" className="content-section placeholder-section"><span className="section-kicker">Tanda kasih</span><h2>Amplop Digital</h2><p>Informasi kado digital akan tersedia setelah undangan dibuka penuh.</p></section>
+      <section id="galeri" className="content-section gallery-section"><span className="section-kicker">Dokumentasi Momen</span><h2>Galeri Potret Bahagia</h2><p>Setiap jengkal tawa dan tatapan hangat di antara kami, diabadikan dalam balutan keheningan alam.</p><Gallery /></section>
+      <section id="kado" className="content-section gift-section"><span className="section-kicker">Tanda Kasih</span><h2>Kado &amp; Amplop Digital</h2><p>Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan kasih Anda, berikut kemudahannya.</p><DigitalGift /></section>
       <section id="rsvp" className="content-section placeholder-section"><span className="section-kicker">Kehadiran</span><h2>RSVP &amp; Doa</h2><p>Konfirmasi kehadiran dan kirimkan doa terbaik untuk Raka &amp; Nadya.</p></section>
       <footer className="closing">Terima kasih atas doa dan kehadiran Anda.<br /><strong>Raka &amp; Nadya</strong></footer>
     </div>}
-    {isOpen && <><button className="floating-music" type="button" onClick={toggleMusic} aria-label={isPlaying ? "Matikan backsound" : "Putar backsound"} aria-pressed={isPlaying}>{isPlaying ? "♫" : "♪"}</button><nav className="bottom-dock" aria-label="Navigasi undangan">{navItems.map(([id, label]) => <a href={`#${id}`} key={id} className={active === id ? "active" : ""} onClick={() => setActive(id)}>{label}</a>)}</nav></>}
+    {isOpen && <><button className="floating-music" type="button" onClick={toggleMusic} aria-label={isPlaying ? "Matikan backsound" : "Putar backsound"} aria-pressed={isPlaying}>{isPlaying ? "♫" : "♪"}</button><nav className="bottom-dock" aria-label="Navigasi undangan">{navItems.map(([id, label]) => <a href={`#${id}`} key={id} className={active === id ? "active" : ""} onClick={(event) => { event.preventDefault(); setActive(id); document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); window.history.replaceState(null, "", `#${id}`); }}>{label}</a>)}</nav></>}
   </main>;
 }
