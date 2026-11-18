@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const eventDate = "Sabtu, 12 Desember 2026";
@@ -134,7 +135,7 @@ function Gallery() {
     <div className="gallery-grid" aria-label="Galeri foto prewedding">
       {galleryPhotos.map((photo, index) => <button className={`gallery-item gallery-item-${index + 1}`} type="button" key={photo.src} onClick={() => setSelected(photo)} aria-label={`Buka foto ${photo.caption}`}>
         {/* Local editorial SVGs keep the gallery robust without third-party image dependencies. */}
-        <img src={photo.src} alt={photo.alt} loading="lazy" />
+        <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 680px) 50vw, 340px" loading="lazy" />
         <span className="gallery-caption">{photo.caption}</span><b aria-hidden="true">⛶</b>
       </button>)}
     </div>
@@ -144,7 +145,7 @@ function Gallery() {
     </article>
     {selected && <div className="lightbox" role="dialog" aria-modal="true" aria-label={selected.caption} onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}>
       <button className="lightbox-close" type="button" aria-label="Tutup pratinjau" onClick={() => setSelected(null)}>×</button>
-      <img src={selected.src} alt={selected.alt} />
+      <Image src={selected.src} alt={selected.alt} width={1200} height={900} sizes="(max-width: 680px) 92vw, 760px" loading="lazy" />
       <p>{selected.caption}</p>
     </div>}
   </>;
@@ -168,6 +169,109 @@ async function copyText(text: string, label: string, notify: (message: string) =
   } catch {
     notify("Gagal menyalin teks");
   }
+}
+
+function RSVPGuestbook({ guestName }: { guestName: string }) {
+  const [name, setName] = useState(guestName === "Guest" ? "" : guestName);
+  const [status, setStatus] = useState<"attending" | "not_attending" | "maybe">("attending");
+  const [guestCount, setGuestCount] = useState(1);
+  const [session, setSession] = useState("Sesi 1");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [toast, setToast] = useState("");
+  const [error, setError] = useState("");
+  const [messages, setMessages] = useState<Array<{ id: string; senderName: string; message: string; createdAt: string; attendanceStatus: string; guestCount: number }>>([]);
+  const toastTimer = useRef<number | null>(null);
+
+  const notify = (text: string) => {
+    setToast(text);
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(""), 3200);
+  };
+
+  useEffect(() => {
+    fetch("/api/messages").then((res) => res.json()).then((data) => {
+      if (Array.isArray(data.messages)) setMessages(data.messages);
+    }).catch(() => setMessages([]));
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(async () => {
+      try {
+        const response = await fetch("/api/messages", { cache: "no-store" });
+        const data = await response.json();
+        if (Array.isArray(data.messages)) setMessages(data.messages);
+      } catch {
+        // Keep the last successfully loaded wishes visible.
+      }
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const relativeTime = (value: string) => {
+    const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
+    if (!Number.isFinite(seconds)) return "Baru saja";
+    if (seconds < 60) return "Baru saja";
+    if (seconds < 3600) return `${Math.floor(seconds / 60)} menit lalu`;
+    if (seconds < 86400) return `${Math.floor(seconds / 3600)} jam lalu`;
+    return `${Math.floor(seconds / 86400)} hari lalu`;
+  };
+
+  const initials = (value: string) => value.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "TM";
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    const cleanName = name.replace(/[^\p{L}\p{N} .'’-]/gu, "").trim().slice(0, 80);
+    const cleanMessage = message.replace(/<[^>]*>/g, "").trim().slice(0, 500);
+    if (cleanName.length < 2) return setError("Nama tamu minimal 2 karakter.");
+    if (cleanMessage.length < 3) return setError("Ucapan & doa minimal 3 karakter.");
+
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: cleanName, status, guestCount: status === "not_attending" ? 0 : guestCount, session, message: cleanMessage, slug: "raka-nadya" }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Gagal mengirim RSVP.");
+
+      const attendanceStatus = status;
+      setMessages((current) => [{ id: data.messageId || crypto.randomUUID(), senderName: cleanName, message: cleanMessage, createdAt: new Date().toISOString(), attendanceStatus, guestCount: status === "not_attending" ? 0 : guestCount }, ...current]);
+      setMessage("");
+      notify("RSVP dan ucapan berhasil terkirim!");
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Gagal mengirim RSVP.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return <>
+    <div className="rsvp-heading"><span className="section-kicker">Konfirmasi &amp; Harapan</span><h2>RSVP &amp; Doa Restu</h2><p>Merupakan kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p><div className="heading-ornament"><span /></div></div>
+    <form className="rsvp-card" onSubmit={submit} noValidate>
+      <div className="field"><label htmlFor="rsvp-name">Nama Tamu <small>*wajib</small></label><input id="rsvp-name" value={name} maxLength={80} onChange={(event) => setName(event.target.value)} placeholder="Contoh: Dimas Anggara" required /></div>
+      <fieldset className="field"><legend>Status Kehadiran</legend><div className="attendance-options">
+        <button type="button" className={status === "attending" ? "selected" : ""} aria-pressed={status === "attending"} onClick={() => setStatus("attending")}>✓ &nbsp; Hadir</button>
+        <button type="button" className={status === "not_attending" ? "selected" : ""} aria-pressed={status === "not_attending"} onClick={() => setStatus("not_attending")}>× &nbsp; Tidak Hadir</button>
+        <button type="button" className={status === "maybe" ? "selected" : ""} aria-pressed={status === "maybe"} onClick={() => setStatus("maybe")}>? &nbsp; Belum Pasti</button>
+      </div></fieldset>
+      {status !== "not_attending" && <div className="field"><label htmlFor="guest-count">Jumlah Tamu</label><select id="guest-count" value={guestCount} onChange={(event) => setGuestCount(Number(event.target.value))}>{[1,2,3,4].map((count) => <option value={count} key={count}>{count} orang</option>)}</select></div>}
+      {status === "attending" && <div className="field"><label htmlFor="reception-session">Sesi Resepsi</label><select id="reception-session" value={session} onChange={(event) => setSession(event.target.value)}><option>Sesi 1</option><option>Sesi 2</option></select></div>}
+      <div className="field"><label htmlFor="rsvp-message">Ucapan &amp; Doa <small>*wajib</small></label><textarea id="rsvp-message" value={message} maxLength={500} onChange={(event) => setMessage(event.target.value)} rows={4} placeholder="Tuliskan harapan dan doa terbaik Anda..." required /><small className="character-count">{message.length}/500</small></div>
+      {error && <p className="form-error" role="alert">{error}</p>}
+      <button className="rsvp-submit" type="submit" disabled={submitting}>{submitting ? "Mengirim..." : "Kirim Konfirmasi & Doa"}<span>→</span></button>
+    </form>
+
+    <div className="wishes-heading"><div><span /> <h3>Buku Tamu Terbuka</h3></div><b>{messages.length} Doa Tampil</b></div>
+    <div className="wishes-list" aria-live="polite">
+      {messages.length === 0 ? <div className="empty-wishes"><strong>Belum ada ucapan publik</strong><span>Ucapan pertama akan tampil setelah moderasi disetujui.</span></div> : messages.map((item) => <article className="wish-card" key={item.id}><div className="wish-meta"><div className="wish-author"><i>{initials(item.senderName)}</i><div><strong>{item.senderName}</strong><small>{relativeTime(item.createdAt)}</small></div></div><span className={item.attendanceStatus === "attending" ? "status-present" : item.attendanceStatus === "not_attending" ? "status-absent" : "status-maybe"}>{item.attendanceStatus === "attending" ? `✓ Hadir${item.guestCount ? ` (${item.guestCount})` : ""}` : item.attendanceStatus === "not_attending" ? "× Tidak Hadir" : "? Belum Pasti"}</span></div><p>{item.message}</p></article>)}
+    </div>
+
+    <article className="closing-card"><div className="closing-monogram">R &amp; N</div><h3>Terima Kasih</h3><p>Merupakan suatu kehormatan dan kebahagiaan bagi kami atas segala cinta, doa restu tulus, dan kesediaan Anda menjadi bagian saksi cinta kami.</p><small>Salam Hangat, Raka &amp; Nadya</small></article>
+    {toast && <div className="copy-toast" role="status" aria-live="polite">✓ &nbsp; {toast}</div>}
+  </>;
 }
 
 function DigitalGift() {
@@ -216,7 +320,7 @@ export default function InvitationShell({ guestName }: InvitationShellProps) {
       <section id="story" className="content-section story-section"><div className="section-heading"><span className="section-kicker">Perjalanan Dua Hati</span><h2>Kisah Kami</h2><p>Setiap babak dirajut dengan cinta, tawa, dan doa yang menuntun kami menuju satu tujuan.</p></div><div className="timeline">{story.map(([date, title, description], index) => <article className={`story-item ${index === 2 ? "story-highlight" : ""}`} key={date}><div className="timeline-dot">{index === 2 ? "♥" : ""}</div><div className="story-card"><span>{date}</span><h3>{title}</h3><p>{description}</p></div></article>)}</div></section>
       <section id="galeri" className="content-section gallery-section"><span className="section-kicker">Dokumentasi Momen</span><h2>Galeri Potret Bahagia</h2><p>Setiap jengkal tawa dan tatapan hangat di antara kami, diabadikan dalam balutan keheningan alam.</p><Gallery /></section>
       <section id="kado" className="content-section gift-section"><span className="section-kicker">Tanda Kasih</span><h2>Kado &amp; Amplop Digital</h2><p>Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan kasih Anda, berikut kemudahannya.</p><DigitalGift /></section>
-      <section id="rsvp" className="content-section placeholder-section"><span className="section-kicker">Kehadiran</span><h2>RSVP &amp; Doa</h2><p>Konfirmasi kehadiran dan kirimkan doa terbaik untuk Raka &amp; Nadya.</p></section>
+      <section id="rsvp" className="content-section rsvp-section"><RSVPGuestbook guestName={guestName} /></section>
       <footer className="closing">Terima kasih atas doa dan kehadiran Anda.<br /><strong>Raka &amp; Nadya</strong></footer>
     </div>}
     {isOpen && <><button className="floating-music" type="button" onClick={toggleMusic} aria-label={isPlaying ? "Matikan backsound" : "Putar backsound"} aria-pressed={isPlaying}>{isPlaying ? "♫" : "♪"}</button><nav className="bottom-dock" aria-label="Navigasi undangan">{navItems.map(([id, label]) => <a href={`#${id}`} key={id} className={active === id ? "active" : ""} onClick={(event) => { event.preventDefault(); setActive(id); document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); window.history.replaceState(null, "", `#${id}`); }}>{label}</a>)}</nav></>}
