@@ -1,0 +1,25 @@
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - region "Undangan pernikahan Raka dan Nadya untuk Uji Flicker" [ref=f1e362]:
+      - generic [ref=f1e363]:
+        - paragraph [ref=f1e364]: The wedding of
+        - generic "Monogram R dan N" [ref=f1e367]:
+          - img [ref=f1e368]:
+            - generic [ref=f1e371]: R
+            - generic [ref=f1e372]: "&"
+            - generic [ref=f1e373]: "N"
+        - generic [ref=f1e374]:
+          - generic [ref=f1e375]: Raka
+          - generic [ref=f1e376]: "&"
+          - generic [ref=f1e377]: Nadya
+        - generic [ref=f1e378]: ✦
+        - paragraph [ref=f1e381]: Sabtu, 12 Desember 2026
+        - generic [ref=f1e382]:
+          - generic [ref=f1e383]: Kepada Yth. Bapak/Ibu/Saudara/i
+          - strong [ref=f1e384]: Uji Flicker
+        - heading "Undangan pernikahan Raka dan Nadya untuk Uji Flicker" [level=1] [ref=f1e385]
+        - button "✉ Buka Undangan →" [ref=f1e386] [cursor=pointer]
+        - paragraph [ref=f1e387]: Mohon maaf apabila ada kesalahan penulisan nama
+      - generic [aria-hidden] [ref=f1e388]: ⌁
+      - generic [aria-hidden] [ref=f1e389]: ⌁
+  - alert [ref=f1e358]: Undangan Pernikahan Raka & Nadya — Khusus Untuk Uji Flicker

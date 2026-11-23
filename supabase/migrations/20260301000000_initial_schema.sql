@@ -98,7 +98,7 @@ create table if not exists public.guest_messages (
   guest_id uuid references public.guests(id) on delete set null,
   sender_name text not null,
   message text not null,
-  moderation_status text not null default 'pending' check (moderation_status in ('pending', 'approved', 'rejected')),
+  moderation_status text not null default 'approved' check (moderation_status in ('pending', 'approved', 'rejected')),
   moderated_by uuid references auth.users(id) on delete set null,
   moderated_at timestamptz,
   created_at timestamptz not null default now()

@@ -1,0 +1,20 @@
+- generic [active] [ref=f9e1]:
+  - alert [ref=f9e2]
+  - main [ref=f9e4]:
+    - region "Masuk Admin" [ref=f9e5]:
+      - generic [aria-hidden] [ref=f9e6]:
+        - text: R
+        - generic [ref=f9e7]: "&"
+        - text: "N"
+      - paragraph [ref=f9e8]: PANEL PENGELOLA
+      - heading "Masuk Admin" [level=1] [ref=f9e9]
+      - paragraph [ref=f9e10]: Kelola undangan, tamu, dan ucapan pernikahan.
+      - generic [ref=f9e11]:
+        - generic [ref=f9e12]:
+          - text: Email
+          - textbox "Email" [ref=f9e13]: test@example.com
+        - generic [ref=f9e14]:
+          - text: Kata Sandi
+          - textbox "Kata Sandi" [ref=f9e15]: WrongPassword123!
+        - alert [ref=f9e17]: Email atau kata sandi salah. Periksa kembali, atau reset password di Supabase.
+        - button "Masuk ke Dashboard" [ref=f9e16] [cursor=pointer]

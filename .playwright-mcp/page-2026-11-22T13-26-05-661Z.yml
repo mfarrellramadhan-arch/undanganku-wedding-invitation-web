@@ -1,0 +1,26 @@
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - region "Undangan pernikahan Raka dan Nadya untuk Budi Santoso" [ref=f1e273]:
+      - generic [ref=f1e274]:
+        - paragraph [ref=f1e275]: The wedding of
+        - generic "Monogram R dan N" [ref=f1e278]:
+          - img [ref=f1e279]:
+            - generic [ref=f1e282]: R
+            - generic [ref=f1e283]: "&"
+            - generic [ref=f1e284]: "N"
+        - generic [ref=f1e285]:
+          - generic [ref=f1e286]: Raka
+          - generic [ref=f1e287]: "&"
+          - generic [ref=f1e288]: Nadya
+        - generic [ref=f1e289]: ✦
+        - paragraph [ref=f1e292]: Sabtu, 12 Desember 2026
+        - generic [ref=f1e293]:
+          - generic [ref=f1e294]: Kepada Yth. Bapak/Ibu/Saudara/i
+          - strong [ref=f1e295]: Budi Santoso
+        - heading "Undangan pernikahan Raka dan Nadya untuk Budi Santoso" [level=1] [ref=f1e296]
+        - button "✉ Buka Undangan →" [ref=f1e297] [cursor=pointer]
+        - paragraph [ref=f1e298]: Mohon maaf apabila ada kesalahan penulisan nama
+      - generic [aria-hidden] [ref=f1e299]: ⌁
+      - generic [aria-hidden] [ref=f1e300]: ⌁
+  - button "Open Next.js Dev Tools" [ref=f1e36] [cursor=pointer]
+  - alert [ref=f1e40]: Undangan Pernikahan Raka & Nadya — Khusus Untuk Budi Santoso

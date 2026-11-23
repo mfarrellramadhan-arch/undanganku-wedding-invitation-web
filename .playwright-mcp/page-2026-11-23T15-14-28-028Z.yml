@@ -1,0 +1,23 @@
+- main [ref=e2]:
+  - region "Undangan pernikahan Raka dan Nadya untuk Uji Desktop" [ref=e3]:
+    - generic [ref=e4]:
+      - paragraph [ref=e5]: The wedding of
+      - generic "Monogram R dan N" [ref=e8]:
+        - img [ref=e9]:
+          - generic [ref=e12]: R
+          - generic [ref=e13]: "&"
+          - generic [ref=e14]: "N"
+      - generic [ref=e15]:
+        - generic [ref=e16]: Raka
+        - generic [ref=e17]: "&"
+        - generic [ref=e18]: Nadya
+      - generic [ref=e19]: ✦
+      - paragraph [ref=e22]: Sabtu, 12 Desember 2026
+      - generic [ref=e23]:
+        - generic [ref=e24]: Kepada Yth. Bapak/Ibu/Saudara/i
+        - strong [ref=e25]: Uji Desktop
+      - heading "Undangan pernikahan Raka dan Nadya untuk Uji Desktop" [level=1] [ref=e26]
+      - button "✉ Buka Undangan →" [ref=e27] [cursor=pointer]
+      - paragraph [ref=e28]: Mohon maaf apabila ada kesalahan penulisan nama
+    - generic [aria-hidden] [ref=e29]: ⌁
+    - generic [aria-hidden] [ref=e30]: ⌁

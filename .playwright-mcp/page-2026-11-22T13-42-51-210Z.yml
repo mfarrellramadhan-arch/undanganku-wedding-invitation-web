@@ -1,0 +1,331 @@
+- generic [active] [ref=f5e1]:
+  - main [ref=f5e2]:
+    - generic [ref=f5e3]:
+      - region "Sampul undangan"
+      - generic [ref=f5e4]:
+        - paragraph [ref=f5e5]: Pernikahan Raka & Nadya
+        - img "Bismillahirrahmanirrahim" [ref=f5e6]:
+          - generic [ref=f5e7]: بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+        - paragraph [ref=f5e8]: “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tenteram kepadanya.”
+        - paragraph [ref=f5e9]: "QS. Ar-Rum: 21"
+        - generic [ref=f5e10]: ✦
+        - generic [ref=f5e11]:
+          - article [ref=f5e12]:
+            - generic [ref=f5e13]:
+              - generic [ref=f5e14]: R
+              - generic [aria-hidden] [ref=f5e15]: ✦
+            - paragraph [ref=f5e16]: Mempelai pria
+            - heading "Raka Pratama Daniswara" [level=3] [ref=f5e17]
+            - paragraph [ref=f5e18]: Putra pertama dari Bpk. Ir. Daniswara Hendra & Ibu Dr. Ratna Lestari
+            - link "◎ @rakapratama" [ref=f5e19] [cursor=pointer]:
+              - /url: https://instagram.com/rakapratama
+          - article [ref=f5e20]:
+            - generic [ref=f5e21]:
+              - generic [ref=f5e22]: "N"
+              - generic [aria-hidden] [ref=f5e23]: ✦
+            - paragraph [ref=f5e24]: Mempelai wanita
+            - heading "Nadya Kirana Larasati" [level=3] [ref=f5e25]
+            - paragraph [ref=f5e26]: Putri kedua dari Bpk. Prof. Bambang Wijaya & Ibu Endah Sulistiyowati
+            - link "◎ @nadyakirana" [ref=f5e27] [cursor=pointer]:
+              - /url: https://instagram.com/nadyakirana
+      - generic [ref=f5e28]:
+        - generic [ref=f5e29]:
+          - generic [ref=f5e30]: Rangkaian Hari Bahagia
+          - heading "Waktu & Tempat" [level=2] [ref=f5e31]
+          - paragraph [ref=f5e32]: Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu.
+        - generic [ref=f5e33]:
+          - paragraph [ref=f5e34]: Menghitung hari bahagia
+          - generic [ref=f5e35]:
+            - generic [ref=f5e36]:
+              - strong [ref=f5e37]: "19"
+              - text: Hari
+            - generic [ref=f5e38]:
+              - strong [ref=f5e39]: "11"
+              - text: Jam
+            - generic [ref=f5e40]:
+              - strong [ref=f5e41]: "17"
+              - text: Menit
+            - generic [ref=f5e42]:
+              - strong [ref=f5e43]: "09"
+              - text: Detik
+          - paragraph [ref=f5e44]: Sabtu, 12 Desember 2026 · Plataran Dharmawangsa
+        - generic [ref=f5e45]:
+          - article [ref=f5e46]:
+            - generic [ref=f5e47]:
+              - generic [ref=f5e48]: ✦ Khidmat & Sakral
+              - heading "Akad Nikah" [level=3] [ref=f5e49]
+              - generic [ref=f5e50]:
+                - generic [aria-hidden] [ref=f5e51]: ◷
+                - generic [ref=f5e52]:
+                  - strong [ref=f5e53]: Sabtu, 12 Desember 2026
+                  - generic [ref=f5e54]: 08.00 – 10.00 WIB
+              - paragraph [ref=f5e55]:
+                - strong [ref=f5e56]: The Glass House · Plataran Dharmawangsa
+                - text: Jl. Dharmawangsa Raya No. 6, Kebayoran Baru, Jakarta Selatan
+              - generic [ref=f5e57]:
+                - link "⌖ Google Maps" [ref=f5e58] [cursor=pointer]:
+                  - /url: https://maps.google.com/?q=Plataran+Dharmawangsa+Jakarta
+                - link "▣ Simpan Kalender (.ics)" [ref=f5e59] [cursor=pointer]:
+                  - /url: https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan%20Raka%20%26%20Nadya%20%C2%B7%20Akad%20Nikah&dates=20261212T010000Z/20261212T030000Z&details=Pernikahan%20Raka%20%26%20Nadya%20%C2%B7%20Akad%20Nikah&location=The%20Glass%20House%20%C2%B7%20Plataran%20Dharmawangsa%2C%20Jl.%20Dharmawangsa%20Raya%20No.%206%2C%20Kebayoran%20Baru%2C%20Jakarta%20Selatan&ctz=Asia%2FJakarta
+          - article [ref=f5e60]:
+            - generic [ref=f5e61]:
+              - generic [ref=f5e62]: ✦ Perayaan Kebahagiaan
+              - heading "Resepsi Pernikahan" [level=3] [ref=f5e63]
+              - generic [ref=f5e64]:
+                - generic [aria-hidden] [ref=f5e65]: ◷
+                - generic [ref=f5e66]:
+                  - strong [ref=f5e67]: Sabtu, 12 Desember 2026
+                  - generic [ref=f5e68]: Sesi 1 · 11.30 – 13.30 WIB
+                  - generic [ref=f5e69]: Sesi 2 · 18.30 – 21.00 WIB
+              - paragraph [ref=f5e70]:
+                - strong [ref=f5e71]: Grand Ballroom · Plataran Dharmawangsa
+                - text: Jl. Dharmawangsa Raya No. 6, Kebayoran Baru, Jakarta Selatan
+              - paragraph [ref=f5e72]: "♢ Dress code: Earthy Tones / Formal Modern Batik"
+              - generic [ref=f5e73]:
+                - link "⌖ Google Maps" [ref=f5e74] [cursor=pointer]:
+                  - /url: https://maps.google.com/?q=Plataran+Dharmawangsa+Jakarta
+                - link "▣ Simpan Kalender (.ics)" [ref=f5e75] [cursor=pointer]:
+                  - /url: https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan%20Raka%20%26%20Nadya%20%C2%B7%20Resepsi%20Pernikahan&dates=20261212T043000Z/20261212T140000Z&details=Pernikahan%20Raka%20%26%20Nadya%20%C2%B7%20Resepsi%20Pernikahan&location=Grand%20Ballroom%20%C2%B7%20Plataran%20Dharmawangsa%2C%20Jl.%20Dharmawangsa%20Raya%20No.%206%2C%20Kebayoran%20Baru%2C%20Jakarta%20Selatan&ctz=Asia%2FJakarta
+        - generic [ref=f5e76]:
+          - generic [ref=f5e77]:
+            - generic [ref=f5e78]: Lokasi acara
+            - strong [ref=f5e79]: Plataran Dharmawangsa
+            - generic [ref=f5e80]: Jakarta Selatan
+          - link "Buka Maps ↗" [ref=f5e81] [cursor=pointer]:
+            - /url: https://maps.google.com/?q=Plataran+Dharmawangsa+Jakarta
+      - generic [ref=f5e82]:
+        - generic [ref=f5e83]:
+          - generic [ref=f5e84]: Perjalanan Dua Hati
+          - heading "Kisah Kami" [level=2] [ref=f5e85]
+          - paragraph [ref=f5e86]: Setiap babak dirajut dengan cinta, tawa, dan doa yang menuntun kami menuju satu tujuan.
+        - generic [ref=f5e87]:
+          - article [ref=f5e88]:
+            - generic [ref=f5e90]:
+              - text: Oktober 2021
+              - heading "Pertama Bertemu" [level=3] [ref=f5e91]
+              - paragraph [ref=f5e92]: Berawal dari pertemuan singkat di sebuah coffee shop teduh di Senopati, bertukar canda dan cerita yang kemudian membuka lembar demi lembar kebersamaan.
+          - article [ref=f5e93]:
+            - generic [ref=f5e95]:
+              - text: Mei 2024
+              - heading "Lamaran Penuh Haru" [level=3] [ref=f5e96]
+              - paragraph [ref=f5e97]: Di hadapan kedua keluarga besar di sejuknya Bandung, kami mengikat janji saling setia dan melangkah mantap mempersiapkan masa depan bersama.
+          - article [ref=f5e98]:
+            - generic [ref=f5e99]: ♥
+            - generic [ref=f5e100]:
+              - text: Desember 2026
+              - heading "Menuju Babak Baru" [level=3] [ref=f5e101]
+              - paragraph [ref=f5e102]: Ikrar suci pernikahan di hadapan Sang Khalik, keluarga, serta para sahabat terkasih untuk mengarungi bahtera kehidupan sehidup semati.
+      - generic [ref=f5e103]:
+        - generic [ref=f5e104]: Dokumentasi Momen
+        - heading "Galeri Potret Bahagia" [level=2] [ref=f5e105]
+        - paragraph [ref=f5e106]: Setiap jengkal tawa dan tatapan hangat di antara kami, diabadikan dalam balutan keheningan alam.
+        - generic [ref=f5e107]:
+          - generic [ref=f5e108]: 12 Foto
+          - generic [ref=f5e110]: 1 Teaser Film
+        - generic "Galeri foto prewedding" [ref=f5e111]:
+          - button "Buka foto Glasshouse Sanctuary" [ref=f5e112] [cursor=pointer]:
+            - img "Raka dan Nadya di ruang kaca bernuansa hijau" [ref=f5e113]
+            - generic [ref=f5e114]: Glasshouse Sanctuary
+            - generic [aria-hidden] [ref=f5e115]: ⛶
+          - button "Buka foto Pine Forest Mist" [ref=f5e116] [cursor=pointer]:
+            - img "Raka dan Nadya berdiri di hutan pinus" [ref=f5e117]
+            - generic [ref=f5e118]: Pine Forest Mist
+            - generic [aria-hidden] [ref=f5e119]: ⛶
+          - button "Buka foto The Sacred Vow Rings" [ref=f5e120] [cursor=pointer]:
+            - img "Detail cincin pernikahan Raka dan Nadya" [ref=f5e121]
+            - generic [ref=f5e122]: The Sacred Vow Rings
+            - generic [aria-hidden] [ref=f5e123]: ⛶
+          - button "Buka foto Golden Walk" [ref=f5e124] [cursor=pointer]:
+            - img "Raka dan Nadya berjalan di jalur taman saat senja" [ref=f5e125]
+            - generic [ref=f5e126]: Golden Walk
+            - generic [aria-hidden] [ref=f5e127]: ⛶
+        - article [ref=f5e128]:
+          - generic [ref=f5e129]:
+            - generic [ref=f5e130]: ◉ Teaser Cinema
+            - button "Pratinjau Teaser Film Raka dan Nadya" [ref=f5e131] [cursor=pointer]: ▶
+            - generic [ref=f5e132]: 02:45
+          - generic [ref=f5e133]:
+            - strong [ref=f5e134]: Raka & Nadya — Kisah Dua Hati
+            - generic [ref=f5e135]: Plataran Heritage & Hutan Pinus Cikole • Antelope Studio
+      - generic [ref=f5e136]:
+        - generic [ref=f5e137]: Tanda Kasih
+        - heading "Kado & Amplop Digital" [level=2] [ref=f5e138]
+        - paragraph [ref=f5e139]: Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan kasih Anda, berikut kemudahannya.
+        - generic [ref=f5e140]:
+          - article [ref=f5e141]:
+            - generic [ref=f5e142]:
+              - generic [ref=f5e143]: BCA
+              - generic [ref=f5e144]: Transfer Bank
+              - generic [ref=f5e145]: ◉
+            - generic [ref=f5e146]:
+              - generic [ref=f5e147]: Nomor Rekening
+              - strong [ref=f5e148]: "8270914321"
+              - generic [ref=f5e149]: BCA Cab. Sudirman
+              - paragraph [ref=f5e150]: a.n Raka Pratama Daniswara
+            - button "▣ Salin No. Rekening" [ref=f5e151] [cursor=pointer]
+          - article [ref=f5e152]:
+            - generic [ref=f5e153]:
+              - generic [ref=f5e154]: Mandiri
+              - generic [ref=f5e155]: Transfer Bank
+              - generic [ref=f5e156]: ◉
+            - generic [ref=f5e157]:
+              - generic [ref=f5e158]: Nomor Rekening
+              - strong [ref=f5e159]: "1310098765432"
+              - generic [ref=f5e160]: Mandiri Senayan
+              - paragraph [ref=f5e161]: a.n Nadya Kirana Larasati
+            - button "▣ Salin No. Rekening" [ref=f5e162] [cursor=pointer]
+        - generic [ref=f5e163]:
+          - article [ref=f5e164]:
+            - button "⌗ Amplop Digital via QRIS BCA Mobile, GoPay, OVO, ShopeePay, Dana ⌄" [ref=f5e165] [cursor=pointer]:
+              - generic [ref=f5e166]: ⌗
+              - generic [ref=f5e167]:
+                - strong [ref=f5e168]: Amplop Digital via QRIS
+                - generic [ref=f5e169]: BCA Mobile, GoPay, OVO, ShopeePay, Dana
+              - generic [ref=f5e170]: ⌄
+          - article [ref=f5e171]:
+            - button "⌖ Kirim Kado Fisik Alamat kediaman mempelai pengantin ⌄" [ref=f5e172] [cursor=pointer]:
+              - generic [ref=f5e173]: ⌖
+              - generic [ref=f5e174]:
+                - strong [ref=f5e175]: Kirim Kado Fisik
+                - generic [ref=f5e176]: Alamat kediaman mempelai pengantin
+              - generic [ref=f5e177]: ⌄
+      - generic [ref=f5e178]:
+        - generic [ref=f5e179]:
+          - generic [ref=f5e180]: Konfirmasi & Harapan
+          - heading "RSVP & Doa Restu" [level=2] [ref=f5e181]
+          - paragraph [ref=f5e182]: Merupakan kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.
+        - generic [ref=f5e185]:
+          - generic [ref=f5e186]:
+            - generic [ref=f5e187]:
+              - text: Nama Tamu
+              - generic [ref=f5e188]: "*wajib"
+            - textbox "Nama Tamu *wajib" [ref=f5e189]:
+              - /placeholder: "Contoh: Dimas Anggara"
+              - text: Uji UI Validasi
+          - group "Status Kehadiran" [ref=f5e190]:
+            - generic [ref=f5e192]:
+              - button "✓ Hadir" [pressed] [ref=f5e193] [cursor=pointer]
+              - button "× Tidak Hadir" [ref=f5e194] [cursor=pointer]
+              - button "? Belum Pasti" [ref=f5e195] [cursor=pointer]
+          - generic [ref=f5e196]:
+            - generic [ref=f5e197]: Jumlah Tamu
+            - combobox "Jumlah Tamu" [ref=f5e198]:
+              - option "1 orang" [selected]
+              - option "2 orang"
+              - option "3 orang"
+              - option "4 orang"
+          - generic [ref=f5e199]:
+            - generic [ref=f5e200]: Sesi Resepsi
+            - combobox "Sesi Resepsi" [ref=f5e201]:
+              - option "Sesi 1" [selected]
+              - option "Sesi 2"
+          - generic [ref=f5e202]:
+            - generic [ref=f5e203]:
+              - text: Ucapan & Doa
+              - generic [ref=f5e204]: "*wajib"
+            - textbox "Ucapan & Doa *wajib" [ref=f5e205]:
+              - /placeholder: Tuliskan harapan dan doa terbaik Anda...
+            - generic [ref=f5e206]: 0/500
+          - button "Kirim Konfirmasi & Doa →" [ref=f5e207] [cursor=pointer]:
+            - text: Kirim Konfirmasi & Doa
+            - generic [ref=f5e208]: →
+        - generic [ref=f5e209]:
+          - heading "Buku Tamu Terbuka" [level=3] [ref=f5e212]
+          - generic [ref=f5e213]: 8 Doa Tampil
+        - generic [ref=f5e214]:
+          - article [ref=f5e215]:
+            - generic [ref=f5e216]:
+              - generic [ref=f5e217]:
+                - generic [ref=f5e218]: UU
+                - generic [ref=f5e219]:
+                  - strong [ref=f5e220]: Uji UI Validasi
+                  - generic [ref=f5e221]: Baru saja
+              - generic [ref=f5e222]: ✓ Hadir (1)
+            - paragraph [ref=f5e223]: Selamat ya alert(2)
+          - article [ref=f5e224]:
+            - generic [ref=f5e225]:
+              - generic [ref=f5e226]:
+                - generic [ref=f5e227]: F
+                - generic [ref=f5e228]:
+                  - strong [ref=f5e229]: farrell
+                  - generic [ref=f5e230]: Baru saja
+              - generic [ref=f5e231]: ✓ Hadir (1)
+            - paragraph [ref=f5e232]: samawa ya
+          - article [ref=f5e233]:
+            - generic [ref=f5e234]:
+              - generic [ref=f5e235]:
+                - generic [ref=f5e236]: TD
+                - generic [ref=f5e237]:
+                  - strong [ref=f5e238]: Tamu Demo E2E
+                  - generic [ref=f5e239]: 1 menit lalu
+              - generic [ref=f5e240]: ✓ Hadir (2)
+            - paragraph [ref=f5e241]: Selamat menikah Raka & Nadya! Semoga menjadi keluarga sakinah, mawaddah, warahmah.
+          - article [ref=f5e242]:
+            - generic [ref=f5e243]:
+              - generic [ref=f5e244]:
+                - generic [ref=f5e245]: UA
+                - generic [ref=f5e246]:
+                  - strong [ref=f5e247]: Uji alert(1)XSS
+                  - generic [ref=f5e248]: 3 menit lalu
+              - generic [ref=f5e249]: ✓ Hadir (2)
+            - paragraph [ref=f5e250]: Halo dunia & selamat ya
+          - article [ref=f5e251]:
+            - generic [ref=f5e252]:
+              - generic [ref=f5e253]:
+                - generic [ref=f5e254]: UR
+                - generic [ref=f5e255]:
+                  - strong [ref=f5e256]: Uji Rate Limit
+                  - generic [ref=f5e257]: 3 menit lalu
+              - generic [ref=f5e258]: ✓ Hadir (2)
+            - paragraph [ref=f5e259]: Selamat menempuh hidup baru, semoga sakinah mawaddah warahmah.
+          - article [ref=f5e260]:
+            - generic [ref=f5e261]:
+              - generic [ref=f5e262]:
+                - generic [ref=f5e263]: UR
+                - generic [ref=f5e264]:
+                  - strong [ref=f5e265]: Uji Rate Limit
+                  - generic [ref=f5e266]: 5 menit lalu
+              - generic [ref=f5e267]: ✓ Hadir (2)
+            - paragraph [ref=f5e268]: Selamat menempuh hidup baru, semoga sakinah mawaddah warahmah.
+          - article [ref=f5e269]:
+            - generic [ref=f5e270]:
+              - generic [ref=f5e271]:
+                - generic [ref=f5e272]: UA
+                - generic [ref=f5e273]:
+                  - strong [ref=f5e274]: Uji alert(1)XSS
+                  - generic [ref=f5e275]: 5 menit lalu
+              - generic [ref=f5e276]: ✓ Hadir (2)
+            - paragraph [ref=f5e277]: Halo dunia & selamat ya
+          - article [ref=f5e278]:
+            - generic [ref=f5e279]:
+              - generic [ref=f5e280]:
+                - generic [ref=f5e281]: BS
+                - generic [ref=f5e282]:
+                  - strong [ref=f5e283]: Budi Santoso
+                  - generic [ref=f5e284]: 14 menit lalu
+              - generic [ref=f5e285]: ✓ Hadir (1)
+            - paragraph [ref=f5e286]: Selamat menempuh hidup baru, samawa ya.
+        - article [ref=f5e287]:
+          - generic [ref=f5e288]: R & N
+          - heading "Terima Kasih" [level=3] [ref=f5e289]
+          - paragraph [ref=f5e290]: Merupakan suatu kehormatan dan kebahagiaan bagi kami atas segala cinta, doa restu tulus, dan kesediaan Anda menjadi bagian saksi cinta kami.
+          - generic [ref=f5e291]: Salam Hangat, Raka & Nadya
+        - status [ref=f5e292]: ✓ RSVP dan ucapan berhasil terkirim!
+      - generic [ref=f5e293]:
+        - text: Terima kasih atas doa dan kehadiran Anda.
+        - strong [ref=f5e294]: Raka & Nadya
+    - button "Matikan backsound" [pressed] [ref=f5e295] [cursor=pointer]: ♫
+    - navigation "Navigasi undangan" [ref=f5e296]:
+      - link "Sampul" [ref=f5e298] [cursor=pointer]:
+        - /url: "#sampul"
+      - link "Pasangan" [ref=f5e299] [cursor=pointer]:
+        - /url: "#pasangan"
+      - link "Acara" [ref=f5e300] [cursor=pointer]:
+        - /url: "#acara"
+      - link "Galeri" [ref=f5e301] [cursor=pointer]:
+        - /url: "#galeri"
+      - link "Kado" [ref=f5e302] [cursor=pointer]:
+        - /url: "#kado"
+      - link "RSVP" [ref=f5e303] [cursor=pointer]:
+        - /url: "#rsvp"
+  - alert [ref=f5e304]

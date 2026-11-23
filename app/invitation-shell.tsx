@@ -1,11 +1,19 @@
 "use client";
 
 import Image from "next/image";
+import { Calendar, Gift, Heart, Home, Image as ImageIcon, MessageSquare, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const eventDate = "Sabtu, 12 Desember 2026";
 const mapsUrl = "https://maps.google.com/?q=Plataran+Dharmawangsa+Jakarta";
-const navItems = [["sampul", "Sampul"], ["pasangan", "Pasangan"], ["acara", "Acara"], ["galeri", "Galeri"], ["kado", "Kado"], ["rsvp", "RSVP"]] as const;
+const navItems = [
+  ["sampul", "Sampul", Home],
+  ["pasangan", "Pasangan", Heart],
+  ["acara", "Acara", Calendar],
+  ["galeri", "Galeri", ImageIcon],
+  ["kado", "Kado", Gift],
+  ["rsvp", "RSVP", MessageSquare],
+] as const;
 
 type InvitationShellProps = { guestName: string };
 
@@ -190,23 +198,47 @@ function RSVPGuestbook({ guestName }: { guestName: string }) {
     toastTimer.current = window.setTimeout(() => setToast(""), 3200);
   };
 
-  useEffect(() => {
-    fetch("/api/messages").then((res) => res.json()).then((data) => {
-      if (Array.isArray(data.messages)) setMessages(data.messages);
-    }).catch(() => setMessages([]));
-  }, []);
+  const mergeFetchedMessages = (
+    fetched: Array<{ id: string; senderName: string; message: string; createdAt: string; attendanceStatus: string; guestCount: number }>,
+  ) => {
+    setMessages((current) => {
+      const fetchedIds = new Set(fetched.map((item) => item.id));
+      const recentOptimistic = current.filter((item) =>
+        !fetchedIds.has(item.id)
+        && item.id.startsWith("optimistic-")
+        && Date.now() - new Date(item.createdAt).getTime() < 60_000,
+      );
+      const merged = [...fetched];
+      for (const item of recentOptimistic) {
+        if (!merged.some((fetchedItem) => fetchedItem.senderName === item.senderName && fetchedItem.message === item.message)) {
+          merged.unshift(item);
+        }
+      }
+      return merged.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    });
+  };
 
   useEffect(() => {
-    const timer = window.setInterval(async () => {
+    let active = true;
+    const loadMessages = async () => {
       try {
-        const response = await fetch("/api/messages", { cache: "no-store" });
+        const response = await fetch("/api/messages", { cache: "no-store", headers: { "Cache-Control": "no-cache" } });
         const data = await response.json();
-        if (Array.isArray(data.messages)) setMessages(data.messages);
-      } catch {
-        // Keep the last successfully loaded wishes visible.
+        if (!response.ok) {
+          console.error("messages_refresh_failed", { status: response.status, error: data.error, details: data.details });
+          return;
+        }
+        if (active && Array.isArray(data.messages)) mergeFetchedMessages(data.messages);
+      } catch (error) {
+        console.error("messages_refresh_exception", error);
       }
-    }, 15000);
-    return () => window.clearInterval(timer);
+    };
+    loadMessages();
+    const timer = window.setInterval(loadMessages, 5000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
   }, []);
 
   const relativeTime = (value: string) => {
@@ -236,10 +268,31 @@ function RSVPGuestbook({ guestName }: { guestName: string }) {
         body: JSON.stringify({ name: cleanName, status, guestCount: status === "not_attending" ? 0 : guestCount, session, message: cleanMessage, slug: "raka-nadya" }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Gagal mengirim RSVP.");
+      if (!response.ok) {
+        console.error("rsvp_submit_failed", {
+          status: response.status,
+          error: data.error,
+          supabaseCode: data.details?.code,
+          supabaseMessage: data.details?.message,
+          payload: { name: cleanName, status, guestCount: status === "not_attending" ? 0 : guestCount, session, messageLength: cleanMessage.length, slug: "raka-nadya" },
+        });
+        const detail = data.details?.code ? ` (${data.details.code})` : "";
+        throw new Error(`${data.error || "Gagal mengirim RSVP."}${detail}`);
+      }
 
       const attendanceStatus = status;
-      setMessages((current) => [{ id: data.messageId || crypto.randomUUID(), senderName: cleanName, message: cleanMessage, createdAt: new Date().toISOString(), attendanceStatus, guestCount: status === "not_attending" ? 0 : guestCount }, ...current]);
+      setMessages((current) => {
+        const savedMessage = {
+          id: data.messageId || `optimistic-${crypto.randomUUID()}`,
+          senderName: cleanName,
+          message: cleanMessage,
+          createdAt: data.createdAt || new Date().toISOString(),
+          attendanceStatus,
+          guestCount: status === "not_attending" ? 0 : guestCount,
+        };
+        if (current.some((item) => item.id === savedMessage.id)) return current;
+        return [savedMessage, ...current];
+      });
       setMessage("");
       notify("RSVP dan ucapan berhasil terkirim!");
     } catch (submitError) {
@@ -301,96 +354,107 @@ function DigitalGift() {
 export default function InvitationShell({ guestName }: InvitationShellProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.35);
+  const [isVolumeOpen, setIsVolumeOpen] = useState(false);
   const [active, setActive] = useState("sampul");
-  const [pill, setPill] = useState({ left: 7, width: 44 });
   const audioRef = useRef<HTMLAudioElement>(null);
   const navRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-  const clickLockRef = useRef(false);
-  const lockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isManualScrollingRef = useRef(false);
+  const scrollTimeoutRef = useRef<number | null>(null);
+  const scrollSpySyncRef = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (!isOpen) return;
 
     const sectionIds = navItems.map(([id]) => id);
-    const visible = new Map<string, number>();
 
-    const updateFromScroll = () => {
-      if (clickLockRef.current) return;
+    // Deterministic scroll spy: one probe at the viewport center selects the last
+    // section whose top has passed it, so the highlight never oscillates at borders.
+    const updateActiveFromScroll = () => {
+      if (isManualScrollingRef.current) return;
 
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
         setActive("rsvp");
         return;
       }
 
-      const viewportCenter = window.innerHeight * 0.5;
-      let closestId = "sampul";
-      let closestDistance = Number.POSITIVE_INFINITY;
-
-      sectionIds.forEach((id) => {
+      const probe = window.scrollY + window.innerHeight * 0.5;
+      let currentId = sectionIds[0];
+      for (const id of sectionIds) {
         const section = document.getElementById(id);
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
-        const distance = Math.abs(Math.max(rect.top, 0) - viewportCenter);
-        if (rect.bottom > viewportCenter && distance < closestDistance) {
-          closestDistance = distance;
-          closestId = id;
-        }
-      });
-      setActive(closestId);
+        if (!section) continue;
+        if (section.getBoundingClientRect().top + window.scrollY <= probe) currentId = id;
+        else break;
+      }
+      setActive(currentId);
     };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visible.set(entry.target.id, entry.intersectionRatio);
-        else visible.delete(entry.target.id);
+    scrollSpySyncRef.current = updateActiveFromScroll;
+
+    let frame = 0;
+    const onScroll = () => {
+      if (isManualScrollingRef.current || frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateActiveFromScroll();
       });
+    };
 
-      if (clickLockRef.current) return;
-
-      const best = [...visible.entries()].sort((a, b) => b[1] - a[1])[0];
-      if (best) setActive(best[0]);
-
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) {
-        setActive("rsvp");
+    // Release the click lock as soon as the programmatic scroll settles; browsers
+    // without scrollend support fall back to the timeout set in the click handler.
+    const onScrollEnd = () => {
+      if (!isManualScrollingRef.current) return;
+      isManualScrollingRef.current = false;
+      if (scrollTimeoutRef.current !== null) {
+        window.clearTimeout(scrollTimeoutRef.current);
+        scrollTimeoutRef.current = null;
       }
-    }, { rootMargin: "-40% 0px -40% 0px", threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+      updateActiveFromScroll();
+    };
 
-    sectionIds.forEach((id) => {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
-
-    window.addEventListener("scroll", updateFromScroll, { passive: true });
-    updateFromScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", updateActiveFromScroll);
+    window.addEventListener("scrollend", onScrollEnd);
+    updateActiveFromScroll();
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", updateFromScroll);
+      isManualScrollingRef.current = false;
+      scrollSpySyncRef.current = null;
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", updateActiveFromScroll);
+      window.removeEventListener("scrollend", onScrollEnd);
     };
   }, [isOpen]);
 
   useEffect(() => {
-    const link = navRefs.current[active];
-    if (!link) return;
-
-    setPill({ left: link.offsetLeft, width: link.offsetWidth });
-    link.scrollIntoView({ inline: "center", behavior: "smooth", block: "nearest" });
+    navRefs.current[active]?.scrollIntoView({ inline: "center", behavior: "smooth", block: "nearest" });
   }, [active, isOpen]);
 
   useEffect(() => () => {
-    if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+    if (scrollTimeoutRef.current !== null) window.clearTimeout(scrollTimeoutRef.current);
   }, []);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume;
+  }, [volume]);
 
   async function toggleMusic() {
     const audio = audioRef.current;
     if (!audio) return;
+    audio.volume = volume;
     try { if (audio.paused) { await audio.play(); setIsPlaying(true); } else { audio.pause(); setIsPlaying(false); } } catch { setIsPlaying(false); }
   }
-  async function openInvitation() { setIsOpen(true); try { await audioRef.current?.play(); setIsPlaying(true); } catch { setIsPlaying(false); } }
+  async function openInvitation() {
+    setIsOpen(true);
+    const audio = audioRef.current;
+    if (audio) audio.volume = volume;
+    try { await audio?.play(); setIsPlaying(true); } catch { setIsPlaying(false); }
+  }
 
   return <main className="invitation-page">
-    <audio ref={audioRef} loop preload="none" src="/audio/wedding-ambience.wav" aria-label="Musik latar undangan" />
+    <audio ref={audioRef} loop preload="none" src="/audio/wedding-music-1.mp3" aria-label="Musik latar undangan" />
     {!isOpen && <section id="sampul" className="cover" aria-labelledby="cover-title"><div className="cover-content"><p className="eyebrow"><span /> The wedding of <span /></p><div className="monogram" aria-label="Monogram R dan N"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" /><circle cx="60" cy="60" r="49" className="monogram-inner" /><text x="45" y="69">R</text><text x="60" y="65" className="monogram-amp">&amp;</text><text x="75" y="69">N</text></svg></div><div className="cover-names"><span>Raka</span><i>&amp;</i><span>Nadya</span></div><div className="ornament"><span />✦<span /></div><p className="cover-date">{eventDate}</p><div className="guest-card"><span>Kepada Yth. Bapak/Ibu/Saudara/i</span><strong>{guestName}</strong></div><h1 id="cover-title" className="sr-only">Undangan pernikahan Raka dan Nadya untuk {guestName}</h1><button className="open-button" type="button" onClick={openInvitation}>✉ &nbsp; Buka Undangan <b>→</b></button><p className="cover-hint">Mohon maaf apabila ada kesalahan penulisan nama</p></div><div className="leaf leaf-left" aria-hidden="true">⌁</div><div className="leaf leaf-right" aria-hidden="true">⌁</div></section>}
-    {isOpen && <div className="invitation-content">
+    {isOpen && <div className="invitation-content pb-24">
       <section id="sampul" className="sampul-section" aria-label="Sampul undangan" />
       <section id="pasangan" className="content-section profile-section">
         <p className="eyebrow">Pernikahan Raka &amp; Nadya</p><Bismillah /><p className="quran-quote">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tenteram kepadanya.”</p><p className="citation">QS. Ar-Rum: 21</p><div className="content-divider">✦</div><div className="profiles"><ProfileCard kind="Mempelai pria" name="Raka Pratama Daniswara" parents="Putra pertama dari Bpk. Ir. Daniswara Hendra & Ibu Dr. Ratna Lestari" handle="@rakapratama" initials="R" /><ProfileCard kind="Mempelai wanita" name="Nadya Kirana Larasati" parents="Putri kedua dari Bpk. Prof. Bambang Wijaya & Ibu Endah Sulistiyowati" handle="@nadyakirana" initials="N" /></div></section>
@@ -402,10 +466,50 @@ export default function InvitationShell({ guestName }: InvitationShellProps) {
       <footer className="closing">Terima kasih atas doa dan kehadiran Anda.<br /><strong>Raka &amp; Nadya</strong></footer>
     </div>}
     {isOpen && <>
-      <button className="floating-music" type="button" onClick={toggleMusic} aria-label={isPlaying ? "Matikan backsound" : "Putar backsound"} aria-pressed={isPlaying}>{isPlaying ? "♫" : "♪"}</button>
+      <div className="fixed top-4 right-4 z-20 flex items-center gap-2">
+        <div className="relative hidden sm:flex">
+          <button
+            className="grid h-11 w-11 place-items-center rounded-full border border-[#B89758]/40 bg-white/90 text-[#2D3E34] shadow-[0_8px_24px_#2d3e3420] backdrop-blur-md transition-colors hover:bg-white"
+            type="button"
+            onClick={() => setIsVolumeOpen((open) => !open)}
+            aria-label="Atur volume musik latar"
+            aria-expanded={isVolumeOpen}
+            aria-controls="volume-popover"
+          >
+            {volume === 0 ? <VolumeX size={18} strokeWidth={1.8} aria-hidden="true" /> : <Volume2 size={18} strokeWidth={1.8} aria-hidden="true" />}
+          </button>
+          {isVolumeOpen && (
+            <div id="volume-popover" className="absolute right-0 top-full mt-2 flex items-center gap-2 rounded-full border border-[#2D3E34]/15 bg-[#FAF8F5]/95 px-3 py-1.5 shadow-lg backdrop-blur-md">
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={volume}
+                onChange={(event) => {
+                  const nextVolume = Number(event.target.value);
+                  setVolume(nextVolume);
+                  if (audioRef.current) audioRef.current.volume = nextVolume;
+                }}
+                aria-label="Volume musik latar"
+                className="h-1.5 w-24 cursor-pointer accent-[#2D3E34]"
+              />
+              <span className="min-w-8 text-center text-xs font-semibold text-[#2D3E34]">{Math.round(volume * 100)}%</span>
+            </div>
+          )}
+        </div>
+        <button
+          className="grid h-11 w-11 place-items-center rounded-full border border-[#B89758]/40 bg-white/90 text-[#2D3E34] shadow-[0_8px_24px_#2d3e3420] backdrop-blur-md transition-colors hover:bg-white"
+          type="button"
+          onClick={toggleMusic}
+          aria-label={isPlaying ? "Matikan backsound" : "Putar backsound"}
+          aria-pressed={isPlaying}
+        >
+          {isPlaying ? "♫" : "♪"}
+        </button>
+      </div>
       <nav className="bottom-dock" aria-label="Navigasi undangan">
-        <span className="dock-pill" aria-hidden="true" style={{ left: pill.left, width: pill.width }} />
-        {navItems.map(([id, label]) => <a
+        {navItems.map(([id, label, Icon]) => <a
           ref={(link) => { navRefs.current[id] = link; }}
           href={`#${id}`}
           key={id}
@@ -413,6 +517,11 @@ export default function InvitationShell({ guestName }: InvitationShellProps) {
           onClick={(event) => {
             event.preventDefault();
             if (id === "sampul") {
+              isManualScrollingRef.current = false;
+              if (scrollTimeoutRef.current !== null) {
+                window.clearTimeout(scrollTimeoutRef.current);
+                scrollTimeoutRef.current = null;
+              }
               setIsOpen(false);
               setActive("sampul");
               window.history.replaceState(null, "", "#sampul");
@@ -420,14 +529,40 @@ export default function InvitationShell({ guestName }: InvitationShellProps) {
               return;
             }
 
-            clickLockRef.current = true;
-            if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+            // Lock the scroll spy so the highlight jumps straight to the target
+            // instead of flickering through every section crossed on the way.
             setActive(id);
+            isManualScrollingRef.current = true;
+            if (scrollTimeoutRef.current !== null) window.clearTimeout(scrollTimeoutRef.current);
             document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
             window.history.replaceState(null, "", `#${id}`);
-            lockTimerRef.current = setTimeout(() => { clickLockRef.current = false; }, 900);
+
+            // Fallback for browsers without scrollend: only unlock once the scroll
+            // position has actually settled (long smooth scrolls can exceed 800ms).
+            let lastY = window.scrollY;
+            let stableChecks = 0;
+            const unlockWhenSettled = () => {
+              const y = window.scrollY;
+              if (y !== lastY) {
+                lastY = y;
+                stableChecks = 0;
+              } else {
+                stableChecks += 1;
+                if (stableChecks >= 2) {
+                  isManualScrollingRef.current = false;
+                  scrollTimeoutRef.current = null;
+                  scrollSpySyncRef.current?.();
+                  return;
+                }
+              }
+              scrollTimeoutRef.current = window.setTimeout(unlockWhenSettled, 120);
+            };
+            scrollTimeoutRef.current = window.setTimeout(unlockWhenSettled, 800);
           }}
-        >{label}</a>)}
+        >
+          <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+          <span className="dock-label">{label}</span>
+        </a>)}
       </nav>
     </>}
   </main>;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { createGuest, deleteGuest, deleteMessage, logoutAdmin, moderateMessage, setGuestActive } from "../actions";
+import { CopyButtons, GuestActions, GuestCreateForm, LogoutButton, MessageActions } from "./components";
 
 export const dynamic = "force-dynamic";
 
@@ -53,7 +53,7 @@ export default async function AdminDashboardPage() {
             <a href="#messages">Ucapan</a>
           </nav>
         </div>
-        <form action={logoutAdmin}><button type="submit" className="admin-logout">Keluar</button></form>
+        <LogoutButton />
       </aside>
 
       <div className="admin-main">
@@ -72,12 +72,7 @@ export default async function AdminDashboardPage() {
         <section className="admin-panel" id="guests">
           <div className="admin-panel-head"><div><p>MANAJEMEN TAMU</p><h2>Daftar Tamu Undangan</h2></div></div>
 
-          <form action={createGuest} className="guest-create-form">
-            <label>Nama Tamu<input name="displayName" placeholder="Contoh: Bapak Ahmad" required maxLength={100} /></label>
-            <label>Kategori / Grup<input name="groupName" placeholder="Teman Kantor" maxLength={60} /></label>
-            <label>Nomor WhatsApp (opsional)<input name="phone" type="tel" placeholder="62812..." /></label>
-            <button type="submit">+ Tambah Tamu</button>
-          </form>
+          <GuestCreateForm />
 
           {guests.length === 0 ? (
             <div className="admin-empty-inline"><strong>Belum ada tamu</strong><span>Tambahkan tamu pertama melalui formulir di atas.</span></div>
@@ -96,11 +91,9 @@ export default async function AdminDashboardPage() {
                       <td><span className={guest.is_active ? "status-active" : "status-inactive"}>{guest.is_active ? "Aktif" : "Nonaktif"}</span></td>
                       <td>
                         <div className="guest-actions">
-                          <button type="button" className="copy-button" data-copy={link}>Salin Link</button>
-                          <button type="button" className="copy-button" data-copy={waText}>Salin Teks WA</button>
+                          <CopyButtons link={link} whatsapp={waText} />
                           {phone ? <a className="wa-button" href={`https://wa.me/${phone}?text=${encodeURIComponent(waText)}`} target="_blank" rel="noreferrer">Kirim via WA</a> : <span className="wa-disabled">WA belum tersedia</span>}
-                          <form action={setGuestActive.bind(null, guest.id, !guest.is_active)}><button type="submit" className="text-action">{guest.is_active ? "Nonaktifkan" : "Aktifkan"}</button></form>
-                          <form action={deleteGuest.bind(null, guest.id)}><button type="submit" className="text-action danger" onClick={(event) => { if (!confirm("Hapus tamu ini?")) event.preventDefault(); }}>Hapus</button></form>
+                          <GuestActions guestId={guest.id} isActive={guest.is_active} />
                         </div>
                       </td>
                     </tr>
@@ -122,9 +115,7 @@ export default async function AdminDashboardPage() {
                   <div className="message-meta"><div><strong>{message.sender_name}</strong><time>{new Date(message.created_at).toLocaleDateString("id-ID", { day:"numeric", month:"long", year:"numeric" })}</time></div><span className={`message-status ${message.moderation_status}`}>{message.moderation_status === "approved" ? "Tampilkan" : message.moderation_status === "rejected" ? "Tersembunyi" : "Menunggu"}</span></div>
                   <p>{message.message}</p>
                   <div className="message-actions">
-                    <form action={moderateMessage.bind(null, message.id, "approved")}><button type="submit">Tampilkan</button></form>
-                    <form action={moderateMessage.bind(null, message.id, "rejected")}><button type="submit" className="hide-action">Sembunyikan</button></form>
-                    <form action={deleteMessage.bind(null, message.id)}><button type="submit" className="delete-action" onClick={(event) => { if (!confirm("Hapus ucapan ini secara permanen?")) event.preventDefault(); }}>Hapus</button></form>
+                    <MessageActions messageId={message.id} />
                   </div>
                 </article>
               ))}
@@ -133,7 +124,6 @@ export default async function AdminDashboardPage() {
         </section>
       </div>
 
-      <script dangerouslySetInnerHTML={{ __html: `document.addEventListener('click',async(e)=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Tersalin!';setTimeout(()=>{b.textContent=b.dataset.copy.startsWith('Yth.')?'Salin Teks WA':'Salin Link'},1600)}catch{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();b.textContent='Tersalin!'}})` }} />
     </main>
   );
 }

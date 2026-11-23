@@ -1,0 +1,25 @@
+- generic [active] [ref=f11e1]:
+  - main [ref=f11e2]:
+    - region "Undangan pernikahan Raka dan Nadya untuk Tamu Demo E2E" [ref=f11e3]:
+      - generic [ref=f11e4]:
+        - paragraph [ref=f11e5]: The wedding of
+        - generic "Monogram R dan N" [ref=f11e8]:
+          - img [ref=f11e9]:
+            - generic [ref=f11e12]: R
+            - generic [ref=f11e13]: "&"
+            - generic [ref=f11e14]: "N"
+        - generic [ref=f11e15]:
+          - generic [ref=f11e16]: Raka
+          - generic [ref=f11e17]: "&"
+          - generic [ref=f11e18]: Nadya
+        - generic [ref=f11e19]: ✦
+        - paragraph [ref=f11e22]: Sabtu, 12 Desember 2026
+        - generic [ref=f11e23]:
+          - generic [ref=f11e24]: Kepada Yth. Bapak/Ibu/Saudara/i
+          - strong [ref=f11e25]: Tamu Demo E2E
+        - heading "Undangan pernikahan Raka dan Nadya untuk Tamu Demo E2E" [level=1] [ref=f11e26]
+        - button "✉ Buka Undangan →" [ref=f11e27] [cursor=pointer]
+        - paragraph [ref=f11e28]: Mohon maaf apabila ada kesalahan penulisan nama
+      - generic [aria-hidden] [ref=f11e29]: ⌁
+      - generic [aria-hidden] [ref=f11e30]: ⌁
+  - alert [ref=f11e31]
